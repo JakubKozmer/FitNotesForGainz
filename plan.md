@@ -1,98 +1,106 @@
-# Fitnotesforgainz — Produktový plán
+# FitNotesForMoreGainz — Backlog
 
-## Initiative: Zvýšiť dlhodobú aktivitu používateľov
+## Initiative 1: Pomôcť používateľom pravidelne zaznamenávať tréningy
 
-**Cieľ:** Zvýšiť podiel používateľov, ktorí si zaznamenávajú tréning aspoň raz týždenne, z 40 % na 55 % do konca roka.
-
-### Epic: Jednoduché zaznamenávanie tréningu
-
-**User story:** Ako používateľ chcem rýchlo zaznamenať cviky, série, opakovania a váhy, aby som si počas tréningu nemusel údaje pamätať.
-
-**Tasks:**
-- Navrhnúť formulár na zaznamenanie tréningu.
-- Umožniť pridávať a upravovať cviky, série, opakovania a váhy.
-- Uložiť tréning a zobraziť potvrdenie o uložení.
-
-### Epic: História tréningov a sledovanie pokroku
-
-**User story:** Ako používateľ chcem vidieť svoje predchádzajúce tréningy a vývoj výkonu, aby som vedel sledovať svoj pokrok.
-
-**Tasks:**
-- Zobraziť zoznam absolvovaných tréningov podľa dátumu.
-- Pridať detail tréningu s cvikmi a zaznamenanými hodnotami.
-- Zobraziť vývoj váhy alebo počtu opakovaní pri vybranom cviku.
-
-### Epic: Pripomienky na pravidelný tréning
-
-**User story:** Ako používateľ chcem dostať pripomienku, keď vynechám svoj obvyklý tréning, aby som si udržal pravidelnosť.
-
-**Tasks:**
-- Umožniť nastaviť tréningové dni a čas pripomienky.
-- Posielať pripomienku podľa nastaveného rozvrhu.
-- Umožniť pripomienky vypnúť alebo zmeniť.
+**Cieľ:** Zvýšiť podiel používateľov, ktorí si zaznamenajú aspoň jeden tréning týždenne, z približne 40 % na 55 % do konca roka.
 
 ---
 
-## Initiative: Pomôcť používateľom dosahovať ich fitness ciele
+## Epic 1: Zaznamenávanie tréningu
 
-**Cieľ:** Zvýšiť podiel používateľov, ktorí si nastavia cieľ a priebežne sledujú jeho plnenie, z 25 % na 50 % do konca roka.
+Používateľ si vytvorí tréning a zaznamená cviky, série, opakovania a použité váhy.
 
-### Epic: Nastavenie osobných cieľov
+**US 1.1:** Ako používateľ chcem vytvoriť nový tréning, aby som si mohol zaznamenať svoju návštevu posilňovne.
 
-**User story:** Ako používateľ chcem nastaviť svoj fitness cieľ, aby som mal jasný smer a vedel, na čom pracujem.
+**US 1.2:** Ako používateľ chcem pridať do tréningu cvik, aby som zaznamenal, čo som cvičil.
 
-**Tasks:**
-- Umožniť vybrať typ cieľa, napríklad sila, pravidelnosť alebo telesná hmotnosť.
-- Umožniť zadať cieľovú hodnotu a termín.
-- Zobraziť aktívny cieľ v prehľade používateľa.
+**US 1.3:** Ako používateľ chcem pri cviku zaznamenať série, opakovania a váhu, aby som si pamätal svoj výkon.
 
-### Epic: Prehľad plnenia cieľov
+**US 1.4:** Ako používateľ chcem pridať k cviku poznámku, aby som si uložil dôležité detaily o jeho vykonaní.
 
-**User story:** Ako používateľ chcem vidieť, ako sa približujem k svojmu cieľu, aby som vedel, či napredujem.
-
-**Tasks:**
-- Zobraziť aktuálnu a cieľovú hodnotu.
-- Vypočítať a zobraziť mieru splnenia cieľa.
-- Aktualizovať pokrok na základe zaznamenaných tréningov.
-
-### Epic: Osobné rekordy
-
-**User story:** Ako používateľ chcem vidieť svoje osobné rekordy, aby som mal motiváciu zlepšovať svoj výkon.
-
-**Tasks:**
-- Rozpoznať najvyššiu zaznamenanú váhu alebo počet opakovaní pri cviku.
-- Zobraziť nové osobné rekordy v prehľade.
-- Uchovať históriu rekordov s dátumom dosiahnutia.
+**US 1.5:** Ako používateľ chcem tréning uložiť, aby som sa k nemu mohol neskôr vrátiť.
 
 ---
 
-## Initiative: Zjednodušiť plánovanie a prípravu tréningov
+## Epic 2: Knižnica cvikov
 
-**Cieľ:** Zvýšiť podiel tréningov vytvorených z uloženého plánu na 40 % do konca roka.
+Používateľ si vyberie cvik z katalógu alebo načíta vlastný zoznam cvikov.
 
-### Epic: Tvorba tréningových plánov
+**US 2.1:** Ako používateľ chcem vidieť ponuku cvikov, aby som si mohol vybrať cvik do tréningu.
 
-**User story:** Ako používateľ chcem vytvoriť a uložiť vlastný tréningový plán, aby som ho mohol opakovane používať.
+**US 2.2:** Ako používateľ chcem vyhľadávať cvik podľa názvu, aby som ho rýchlo našiel.
 
-**Tasks:**
-- Umožniť vytvoriť plán s názvom a popisom.
-- Umožniť pridávať cviky a nastaviť série, opakovania a odporúčané váhy.
-- Umožniť plán uložiť, upraviť a odstrániť.
+**US 2.3:** Ako používateľ chcem načítať zoznam cvikov z Excel súboru, aby som mohol používať vlastný katalóg.
 
-### Epic: Spustenie tréningu z plánu
+**US 2.4:** Ako používateľ chcem po výbere Excel súboru vidieť, ktoré cviky sa načítali, aby som si mohol overiť výsledok importu.
 
-**User story:** Ako používateľ chcem spustiť tréning zo svojho plánu, aby som nemusel cviky zakaždým zadávať odznova.
+---
 
-**Tasks:**
-- Zobraziť používateľove uložené plány.
-- Vytvoriť tréning z vybraného plánu.
-- Umožniť upraviť cviky a hodnoty pred alebo počas tréningu.
+## Epic 3: História tréningov
 
-### Epic: Knižnica cvikov
+Používateľ si prezrie uložené tréningy a ich podrobnosti.
 
-**User story:** Ako používateľ chcem vyhľadávať cviky podľa názvu a svalovej partie, aby som ich ľahko našiel pri tvorbe plánu.
+**US 3.1:** Ako používateľ chcem vidieť zoznam svojich tréningov zoradený podľa dátumu, aby som mal prehľad o svojej aktivite.
 
-**Tasks:**
-- Vytvoriť zoznam dostupných cvikov.
-- Pridať vyhľadávanie podľa názvu.
-- Umožniť filtrovať cviky podľa svalovej partie a vybavenia.
+**US 3.2:** Ako používateľ chcem otvoriť detail tréningu, aby som videl cviky, série, opakovania, váhy a poznámky.
+
+**US 3.3:** Ako používateľ chcem upraviť alebo odstrániť uložený tréning, aby som mohol opraviť chybu alebo odstrániť nepotrebný záznam.
+
+---
+
+## Epic 4: Sledovanie progresu
+
+Aplikácia zobrazí používateľovi základné štatistiky z jeho uložených tréningov.
+
+**US 4.1:** Ako používateľ chcem vidieť, ako sa menila moja použitá váha pri cviku, aby som vedel, či silniem.
+
+**US 4.2:** Ako používateľ chcem vidieť vývoj počtu opakovaní pri cviku, aby som mohol sledovať zlepšenie výkonu.
+
+**US 4.3:** Ako používateľ chcem vidieť základné zhrnutie tréningov, aby som mal prehľad o svojej aktivite.
+
+---
+
+## Epic 5: Zobrazenie zapojených svalov
+
+Používateľ uvidí, ktoré svalové partie precvičil podľa cvikov vo svojom tréningu.
+
+**US 5.1:** Ako používateľ chcem po tréningu vidieť zapojené svaly na postave spredu a zozadu, aby som mal vizuálny prehľad o precvičených partiách.
+
+**US 5.2:** Ako používateľ chcem, aby sa svaly zvýraznili podľa cvikov v tréningu, aby zobrazenie zodpovedalo tomu, čo som cvičil.
+
+**US 5.3:** Ako používateľ chcem, aby cvik v katalógu obsahoval informáciu o zapojených svaloch, aby ich aplikácia vedela správne zobraziť.
+
+---
+
+## Epic 6: Fotky k tréningu
+
+Používateľ si pripojí fotku k tréningu, aby si uložil vizuálnu spomienku alebo poznámku.
+
+**US 6.1:** Ako používateľ chcem vybrať fotku z galérie a pripojiť ju k tréningu, aby som ju mal uloženú spolu so záznamom.
+
+**US 6.2:** Ako používateľ chcem zobraziť fotku v detaile tréningu, aby som si ju vedel prezrieť neskôr.
+
+**US 6.3:** Ako používateľ chcem odstrániť fotku z tréningu, aby som mohol upraviť jeho obsah.
+
+---
+
+## Epic 7: Lokálne uloženie údajov
+
+Tréningy a načítané cviky zostanú uložené v zariadení používateľa.
+
+**US 7.1:** Ako používateľ chcem, aby sa moje tréningy uložili v zariadení, aby som ich mal k dispozícii aj po zatvorení aplikácie.
+
+**US 7.2:** Ako používateľ chcem, aby sa načítaný katalóg cvikov zachoval v aplikácii, aby som ho nemusel importovať pri každom otvorení.
+
+**US 7.3:** Ako používateľ chcem, aby aplikácia zobrazila potvrdenie o uložení tréningu, aby som vedel, že sa moje údaje zachovali.
+
+---
+
+## Mimo rozsahu MVP
+
+- Používateľské účty a synchronizácia tréningov medzi zariadeniami.
+- Apple Health, Health Connect a GPS.
+- Stravovacie plány a počítanie kalórií.
+- Sociálne funkcie, zdieľanie tréningov a súťaže.
+- Automatické rozpoznávanie cvikov alebo svalov pomocou AI.
+- Automatické odporúčania a komplexné tréningové plány.
