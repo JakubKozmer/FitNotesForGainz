@@ -117,10 +117,8 @@ assets/
 
 app.json
 package.json
-Názvy adresárov sa môžu prispôsobiť existujúcemu repozitáru. Podstatné je oddeliť obrazovky, aplikačné pravidlá a prístup k lokálnym dátam.
 4. Dátový model
 4.1 Prehľad vzťahov
-```mermaid
 erDiagram
     WORKOUT ||--o{ WORKOUT_EXERCISE : obsahuje
     WORKOUT ||--o{ WORKOUT_PHOTO : ma
@@ -178,7 +176,6 @@ erDiagram
         string muscleId FK
         string role
     }
-```
 4.2 Modely
 Workout
 - id — jedinečný identifikátor.
@@ -220,15 +217,12 @@ Muscle
 - view — front, back alebo both.
 4.3 Formát uložených dát
 AsyncStorage ukladá textové hodnoty. Každý repozitár preto serializuje a deserializuje svoje dáta ako JSON.
-
-Navrhované kľúče:
-Kľúč	Obsah
-fitnotes:storageVersion	Verzia formátu lokálnych dát.
-fitnotes:workouts	Zoznam tréningov vrátane cvikov a sérií.
-fitnotes:exercises	Katalóg vstavaných a importovaných cvikov.
-fitnotes:settings	Jednotky a používateľské nastavenia.
-
-
+| Kľúč | Obsah |
+|---|---|
+| `fitnotes:storageVersion` | Verzia formátu lokálnych dát. |
+| `fitnotes:workouts` | Zoznam tréningov vrátane cvikov a sérií. |
+| `fitnotes:exercises` | Katalóg vstavaných a importovaných cvikov. |
+| `fitnotes:settings` | Jednotky a používateľské nastavenia. |
 Fotky sa neukladajú do AsyncStorage. Uložia sa ako súbory a v WorkoutPhoto sa uchová ich lokálna cesta.
 4.4 Ukladanie a migrácie
 - Zápis do úložiska prebieha cez repozitáre.
