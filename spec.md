@@ -1,97 +1,175 @@
-# Fitnotesforgainz — špecifikácia požiadaviek
+# FitNotesForMoreGainz – Špecifikácia požiadaviek
 
-**Stav:** pracovný návrh na schválenie  
-**Verzia:** 0.1
+Verzia 1 (MVP). Súvisiace dokumenty: [project.md](project.md), [plan.md](plan.md).
 
-## 1. Účel aplikácie
+---
 
-Fitnotesforgainz pomáha používateľovi plánovať silové tréningy, zaznamenávať ich priebeh a sledovať dlhodobý pokrok. Používateľ má vedieť rýchlo začať tréning, priebežne zapisovať série a neskôr si pozrieť, čo cvičil a ako sa jeho výkon menil.
+## 1. Problém
 
-## 2. Problém
+Ľuďom, ktorí cvičia v posilňovni, chýba jednoduchý spôsob, ako si zaznamenávať tréningy a sledovať svoj silový progres. Keď si nepamätajú použité váhy, série a opakovania, ťažšie nadviažu na predchádzajúci tréning a zistia, či sa zlepšujú.
 
-Bez jednoduchého záznamu sa ťažko pamätajú použité váhy, série a opakovania. Používateľ preto nevie spoľahlivo nadviazať na predchádzajúci tréning ani vyhodnotiť, či sa zlepšuje.
+## 2. Používatelia a roly
 
-## 3. Používatelia a roly
+Aplikácia je určená najmä pre začiatočníkov a mierne pokročilých ľudí, ktorí pravidelne cvičia v posilňovni a chcú mať tréningy prehľadne zaznamenané v mobile.
 
-- **Používateľ:** spravuje svoje cviky, tréningové plány, tréningy a ciele.
-- **Administrátor:** v prvej verzii nie je samostatná administrátorská rola súčasťou rozsahu.
+V MVP sa počíta s jedným používateľom zariadenia. Používateľské účty a synchronizácia medzi zariadeniami nie sú súčasťou rozsahu.
 
-## 4. Funkčné požiadavky
+Typickí používatelia:
 
-### 4.1 Účet a osobné údaje
+- ľudia, ktorí si chcú zapisovať cviky, série, opakovania a váhy,
+- cvičenci, ktorí chcú prezerať históriu a sledovať svoj výkon,
+- používatelia, ktorí chcú mať pri tréningu poruke vlastný katalóg cvikov.
 
-1. Používateľ si môže vytvoriť účet, prihlásiť sa a odhlásiť sa.
-2. Používateľ môže zobraziť a upraviť základné nastavenia svojho profilu.
-3. Každý používateľ vidí a upravuje iba svoje vlastné tréningové dáta.
+## 3. Pojmy
 
-### 4.2 Knižnica cvikov
+| Pojem | Význam |
+|---|---|
+| **Tréning** | Záznam jednej tréningovej jednotky, ktorý obsahuje dátum a zoznam cvikov. |
+| **Cvik** | Cvičenie vybrané z katalógu alebo načítané z Excel súboru. |
+| **Séria** | Záznam výkonu pri cviku, napríklad počet opakovaní a použitá váha. |
+| **Katalóg cvikov** | Zoznam cvikov dostupných na výber pri vytváraní tréningu. |
+| **Zapojený sval** | Svalová partia priradená ku cviku, ktorú aplikácia použije na vizuálnom zobrazení postavy. |
+| **Lokálne dáta** | Údaje uložené v zariadení používateľa bez synchronizácie so serverom. |
 
-1. Používateľ môže vyhľadať cvik podľa názvu.
-2. Používateľ môže filtrovať cviky podľa svalovej partie a typu vybavenia, ak sú tieto údaje dostupné.
-3. Používateľ môže vytvoriť vlastný cvik a uviesť jeho názov a voliteľnú svalovú partiu.
+## 4. Funkcie
 
-### 4.3 Tréningové plány
+Číslovanie zodpovedá user stories v [plan.md](plan.md).
 
-1. Používateľ môže vytvoriť plán s názvom a voliteľným popisom.
-2. Do plánu môže pridávať cviky, meniť ich poradie a nastaviť plánovaný počet sérií a opakovaní.
-3. Používateľ môže plán upraviť, skopírovať alebo odstrániť.
-4. Používateľ môže začať tréning z uloženého plánu.
+**1. Zaznamenávanie tréningu**
 
-### 4.4 Zaznamenávanie tréningu
+- **1.1** Používateľ vytvorí nový tréning.
+- **1.2** Používateľ pridá do tréningu cvik z katalógu.
+- **1.3** Používateľ zaznamená pri cviku série, počet opakovaní a použitú váhu.
+- **1.4** Používateľ pridá k cviku voliteľnú poznámku.
+- **1.5** Používateľ uloží tréning a zobrazí sa mu potvrdenie o uložení.
 
-1. Používateľ môže začať tréning naprázdno alebo z uloženého plánu.
-2. Počas tréningu môže pridať, upraviť alebo odstrániť cvik.
-3. Pri každom cviku môže zaznamenať jednotlivé série s váhou a počtom opakovaní.
-4. Používateľ môže tréning priebežne uložiť a následne ho ukončiť.
-5. Aplikácia zobrazí predchádzajúce zaznamenané hodnoty cviku, ak sú k dispozícii.
-6. Po ukončení tréningu sa tréning zobrazí v histórii.
+**2. Knižnica cvikov**
 
-### 4.5 História a pokrok
+- **2.1** Používateľ zobrazí ponuku dostupných cvikov.
+- **2.2** Používateľ vyhľadá cvik podľa názvu.
+- **2.3** Používateľ načíta katalóg cvikov z Excel súboru.
+- **2.4** Po načítaní súboru aplikácia zobrazí výsledok importu a prípadné chyby.
 
-1. Používateľ môže zobraziť svoje tréningy zoradené od najnovšieho.
-2. Používateľ môže otvoriť tréning a skontrolovať dátum, cviky, série, váhy a opakovania.
-3. Používateľ môže zobraziť vývoj zaznamenanej váhy alebo počtu opakovaní pre konkrétny cvik.
-4. Aplikácia označí osobný rekord, keď používateľ dosiahne vyššiu zaznamenanú váhu pri danom cviku.
+**3. História tréningov**
 
-### 4.6 Ciele
+- **3.1** Používateľ zobrazí uložené tréningy zoradené podľa dátumu.
+- **3.2** Používateľ otvorí detail tréningu a zobrazí jeho cviky, série, opakovania, váhy a poznámky.
+- **3.3** Používateľ upraví alebo odstráni uložený tréning.
 
-1. Používateľ môže vytvoriť, upraviť a odstrániť osobný cieľ.
-2. Cieľ môže byť zameraný na tréningovú pravidelnosť alebo výkon pri cviku.
-3. Pri cieli môže používateľ zadať cieľovú hodnotu a voliteľný termín.
-4. Aplikácia zobrazí stav cieľa a dostupný pokrok vypočítaný zo zaznamenaných údajov.
+**4. Sledovanie progresu**
 
-## 5. Nefunkčné požiadavky a obmedzenia
+- **4.1** Používateľ zobrazí vývoj použitej váhy pri vybranom cviku.
+- **4.2** Používateľ zobrazí vývoj počtu opakovaní pri vybranom cviku.
+- **4.3** Používateľ zobrazí základné zhrnutie svojej tréningovej aktivity.
 
-- Rozhranie má byť použiteľné na mobilnom telefóne aj počítači.
-- Zaznamenávanie série má vyžadovať čo najmenej krokov a nemá nútiť používateľa vypĺňať nepovinné údaje.
-- Používateľské rozhranie a predvolené jednotky majú byť v slovenčine a v metrickej sústave.
-- Údaje jedného účtu nesmú byť dostupné inému používateľovi.
-- Konkrétny technologický stack, spôsob nasadenia a požiadavky na offline režim zatiaľ nie sú potvrdené.
+**5. Zobrazenie zapojených svalov**
 
-## 6. Mimo rozsahu prvej verzie
+- **5.1** Používateľ po tréningu zobrazí zapojené svaly na postave spredu a zozadu.
+- **5.2** Aplikácia zvýrazní svalové partie podľa cvikov zaznamenaných v tréningu.
+- **5.3** Cvik v katalógu obsahuje údaje o zapojených svaloch.
 
-- Sociálna sieť, zdieľanie tréningov a verejné profily.
-- Platené predplatné alebo nákupy v aplikácii.
-- Integrácia s inteligentnými hodinkami a externými fitness službami.
-- Automaticky generované tréningové plány alebo zdravotné odporúčania.
-- Pokročilé výživové denníky.
+**6. Fotky k tréningu**
 
-## 7. Kritériá prijatia prvej verzie
+- **6.1** Používateľ vyberie fotku z galérie a pripojí ju k tréningu.
+- **6.2** Používateľ zobrazí pripojenú fotku v detaile tréningu.
+- **6.3** Používateľ odstráni fotku z tréningu.
 
-1. Nový používateľ si vie vytvoriť účet a dostať sa do svojho prehľadu.
-2. Používateľ vie vytvoriť plán a spustiť z neho tréning.
-3. Používateľ vie počas tréningu uložiť viac cvikov a pri každom viac sérií s váhou a opakovaniami.
-4. Po ukončení sa tréning zobrazuje v histórii aj po opätovnom prihlásení.
-5. Používateľ vie otvoriť detail minulého tréningu a zobraziť predchádzajúci výkon pri cviku.
-6. Používateľ nevie zobraziť ani upraviť tréningové dáta iného účtu.
-7. Základné obrazovky sa dajú používať na úzkom mobilnom displeji.
+**7. Lokálne uloženie údajov**
 
-## 8. Otvorené otázky
+- **7.1** Uložený tréning zostane dostupný po zatvorení a opätovnom otvorení aplikácie.
+- **7.2** Načítaný katalóg cvikov zostane dostupný aj po opätovnom otvorení aplikácie.
+- **7.3** Aplikácia oznámi, či sa tréning úspešne uložil.
 
-- Aké technológie a databázu používa existujúca aplikácia?
-- Má byť registrácia otvorená, alebo budú účty vytvárané pozvánkou?
-- Majú sa podporovať aj libry, telesná hmotnosť, čas a vzdialenosť ako typy merania?
-- Má sa tréning automaticky ukladať po každej zmene?
-- Potrebuje aplikácia fungovať bez internetového pripojenia?
-- Ako presne definovať osobný rekord: najvyššia váha, objem, počet opakovaní alebo samostatný rekord podľa typu cviku?
-- Má sa cieľ pravidelnosti počítať podľa týždňa, kalendárneho mesiaca alebo používateľom zvoleného obdobia?
+## 5. Rozhodnutia pre MVP
+
+| Otázka | Rozhodnutie |
+|---|---|
+| **R1** Kde sa ukladajú tréningy? | Lokálne v zariadení. MVP nepoužíva používateľské účty ani cloudovú synchronizáciu. |
+| **R2** Odkiaľ používateľ získa cviky? | Z ponuky v aplikácii a z katalógu načítaného z Excel súboru. |
+| **R3** Ako sa vyberá fotka? | Používateľ ju vyberie z galérie zariadenia cez systémový výber fotiek. |
+| **R4** Ako sa zobrazia zapojené svaly? | Aplikácia použije údaje o svalových partiách priradené ku cvikom v katalógu. |
+| **R5** Aké technológie sú navrhnuté? | React Native, Expo, JavaScript, AsyncStorage, Expo Document Picker, Expo FileSystem, SheetJS (`xlsx`), Expo Image Picker a React Native SVG. |
+| **R6** Ktoré platformy sú cieľom MVP? | Zatiaľ nie je potvrdené, či MVP bude určené pre iPhone, Android alebo obe platformy. |
+
+## 6. Akceptačné kritériá
+
+**1. Zaznamenávanie tréningu**
+
+- **K1.1-a** Používateľ vie vytvoriť nový tréning a pridať doň aspoň jeden cvik.
+- **K1.2-a** Používateľ vie vybrať cvik z dostupného katalógu.
+- **K1.3-a** Používateľ vie pri cviku pridať viac sérií s počtom opakovaní a váhou.
+- **K1.4-a** Poznámka pri cviku je voliteľná.
+- **K1.5-a** Po uložení sa tréning zobrazí v histórii a zostane dostupný po opätovnom spustení aplikácie.
+
+**2. Knižnica cvikov**
+
+- **K2.1-a** Používateľ vidí zoznam dostupných cvikov.
+- **K2.2-a** Vyhľadávanie zobrazí cviky zodpovedajúce zadanému názvu.
+- **K2.3-a** Používateľ môže vybrať Excel súbor cez systémový výber dokumentov.
+- **K2.4-a** Aplikácia oznámi počet úspešne načítaných cvikov a zobrazí chybu, ak súbor nemožno spracovať.
+- **K2.4-b** Neplatný alebo nepodporovaný súbor nespôsobí pád aplikácie.
+
+**3. História tréningov**
+
+- **K3.1-a** História zobrazuje uložené tréningy od najnovšieho.
+- **K3.2-a** Detail tréningu zobrazuje jeho cviky a zaznamenané série.
+- **K3.3-a** Používateľ môže upraviť alebo odstrániť tréning.
+- **K3.3-b** Pred odstránením tréningu sa zobrazí potvrdenie.
+
+**4. Sledovanie progresu**
+
+- **K4.1-a** Pri vybranom cviku aplikácia zobrazí dostupné zaznamenané váhy podľa dátumu.
+- **K4.2-a** Pri vybranom cviku aplikácia zobrazí dostupné počty opakovaní podľa dátumu.
+- **K4.3-a** Ak používateľ ešte nemá dostatok tréningových údajov, aplikácia zobrazí zrozumiteľný prázdny stav.
+
+**5. Zobrazenie zapojených svalov**
+
+- **K5.1-a** Detail tréningu zobrazí postavu spredu a zozadu.
+- **K5.2-a** Svaly priradené k cvikom v tréningu sa na postave zvýraznia.
+- **K5.3-a** Ak cvik nemá priradený sval, aplikácia ho nezvýrazní a nezobrazí chybu.
+
+**6. Fotky k tréningu**
+
+- **K6.1-a** Používateľ môže vybrať fotku z galérie a pripojiť ju k tréningu.
+- **K6.2-a** Pripojená fotka sa zobrazí v detaile správneho tréningu.
+- **K6.3-a** Používateľ môže fotku odstrániť bez odstránenia tréningu.
+- **K6.3-b** Ak používateľ odmietne prístup k fotkám, aplikácia zostane použiteľná aj bez tejto funkcie.
+
+**7. Lokálne uloženie údajov**
+
+- **K7.1-a** Tréningy zostanú uložené po zatvorení a opätovnom otvorení aplikácie.
+- **K7.2-a** Načítaný katalóg cvikov zostane dostupný po opätovnom otvorení aplikácie.
+- **K7.3-a** Pri chybe ukladania aplikácia oznámi, že sa zmena neuložila.
+
+## 7. Obmedzenia
+
+- Aplikácia je navrhnutá pre mobilné zariadenia pomocou React Native a Expo.
+- Používateľské rozhranie a podporované platformy treba potvrdiť.
+- Dáta sa v MVP ukladajú lokálne v zariadení; synchronizácia medzi zariadeniami nie je súčasťou rozsahu.
+- Katalóg cvikov sa načítava z Excel súboru pomocou knižnice SheetJS (`xlsx`).
+- Fotky sa vyberajú zo zariadenia cez Expo Image Picker.
+- Zobrazenie postavy a svalov sa vytvára pomocou React Native SVG.
+- Presný formát Excel súboru a jeho povinné stĺpce treba ešte určiť.
+
+## 8. Mimo rozsahu (verzia 1)
+
+| Mimo rozsahu | Prečo |
+|---|---|
+| Používateľské účty a synchronizácia medzi zariadeniami | MVP overuje základný tréningový denník s lokálnym ukladaním. |
+| Apple Health, Health Connect a GPS | Nie sú potrebné na zapisovanie silového tréningu a vyžadujú ďalšie integrácie. |
+| Stravovacie plány a počítanie kalórií | Rozširujú aplikáciu mimo hlavného účelu. |
+| Sociálne funkcie a súťaže | MVP sa sústreďuje na osobný tréningový denník. |
+| Automatické rozpoznávanie cvikov alebo svalov pomocou AI | Svalové partie sa určujú z údajov v katalógu cvikov. |
+| Automatické tréningové odporúčania | Prvá verzia sa sústreďuje na zapisovanie a prezeranie údajov. |
+| Cloudová záloha | Vyžadovala by server alebo inú synchronizačnú službu. |
+
+## 9. Otvorené otázky
+
+| Otázka | Návrh riešenia |
+|---|---|
+| **O1** Bude MVP podporovať iPhone, Android alebo obe platformy? | Potvrdiť podľa zadania projektu a konfigurácie Expo. |
+| **O2** Aké stĺpce a formát musí mať Excel súbor? | Určiť povinné stĺpce, napríklad názov cviku a zapojené svaly, a pripraviť vzorový súbor. |
+| **O3** Ako sa majú ukladať fotky, aby zostali dostupné aj neskôr? | Uložiť fotku do úložiska aplikácie a jej cestu priradiť k tréningu; overiť správanie na cieľových platformách. |
+| **O4** Ktoré štatistiky patria do MVP? | Začať počtom tréningov a vývojom váhy a opakovaní pri cviku. |
+| **O5** Má používateľ vedieť vytvárať vlastné cviky? | Rozhodnúť, či MVP podporí iba importovaný katalóg, alebo aj ručné pridanie cviku. |
+| **O6** Čo sa stane s dátami pri odinštalovaní aplikácie alebo výmene telefónu? | V MVP sa môžu lokálne dáta stratiť; export a záloha môžu byť samostatným rozšírením. |
